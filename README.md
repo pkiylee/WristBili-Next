@@ -22,12 +22,23 @@
 
 | 目录 | 内容 | 说明 |
 | --- | --- | --- |
-| `UPSTREAM-SOURCE/` | 上游 WristBili v3.1.0 完整源码（184 文件） | 原样保留，版权与许可证声明未删改；作为 fork 基线 |
-| `RELEASE-RPK-UNPACKED/` | 本分支发布包 `WristBili NEXT v0.0.5-NEXT` 的解包内容（149 文件） | 即与本分支发布 RPK **直接对应**的内容：`manifest.json`、`app.js`、各页面 js bundle、`common/`、`components/`、`META-INF/` |
+| `UPSTREAM-SOURCE.zip` | 上游 WristBili v3.1.0 完整源码（184 文件） | 原样保留，版权与许可证声明未删改；作为 fork 基线 |
+| `RELEASE-RPK-UNPACKED.zip` | 本分支发布包 `WristBili NEXT v0.0.5-NEXT` 的解包内容（149 文件） | 即与本分支发布 RPK **直接对应**的内容：`manifest.json`、`app.js`、各页面 js bundle、`common/`、`components/`、`META-INF/` |
 | `MODIFICATIONS.md` | 相对上游的修改清单 | 含日期，满足第 5 条 |
-| `server/` | 配套中转服务端源码（Node.js） | 满足第 13 条，若部署联网服务须一并提供 |
+| `server.zip` | 配套中转服务端源码（Node.js） | 满足第 13 条，若部署联网服务须一并提供 |
 
 > 后续计划：将修改逐步回移植为完整 `.ux` 源码，使仓库源码与发布 RPK 精确对应；回移植完成后更新本说明。
+
+
+## 关于两个源码压缩包
+
+为便于在手机上浏览与上传，两个较大的源码目录以 zip 形式提供：
+
+- `UPSTREAM-SOURCE.zip` — 解压后为 `UPSTREAM-SOURCE/` 目录（上游 WristBili 源码基线）；
+- `RELEASE-RPK-UNPACKED.zip` — 解压后为 `RELEASE-RPK-UNPACKED/` 目录（本分支发布 RPK 的解包内容）；
+- `server.zip` — 解压后为 `server/` 目录（配套中转服务端源码）。
+
+两者内容与原目录完全相同，下载解压后即为完整源码，第三方可据此生成、安装、运行并修改本作品。
 
 ## 修改说明
 
@@ -60,7 +71,7 @@ zip -r ../WristBili_NEXT_v0.0.5-NEXT.rpk .
 服务端：
 
 ```bash
-cd server
+unzip server.zip && cd server
 npm install       # 无第三方依赖时可跳过
 node server.js    # 默认监听 3000，可用 PORT 环境变量修改
 ```
@@ -71,7 +82,7 @@ node server.js    # 默认监听 3000，可用 PORT 环境变量修改
 
 ## 联网服务说明（第 13 条）
 
-本应用可能连接自建服务端以进行视频拆帧/中转。任何通过网络与该服务端交互的用户，都有权获得对应源码；本仓库 `server/` 已公开全部服务端源码。请使用官方/公开或自行部署的服务端，勿使用未公开源码的第三方服务。
+本应用可能连接自建服务端以进行视频拆帧/中转。任何通过网络与该服务端交互的用户，都有权获得对应源码；本仓库 `server.zip`（解压后为 `server/` 目录）已公开全部服务端源码。请使用官方/公开或自行部署的服务端，勿使用未公开源码的第三方服务。
 
 ## 联系方式
 
